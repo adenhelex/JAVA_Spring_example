@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking System - Interview Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Banking System</h1>
+            <p class="subtitle">Demo Application</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="showTab('customers')">Customers</button>
+            <button class="tab-btn" onclick="showTab('accounts')">Accounts</button>
+            <button class="tab-btn" onclick="showTab('transactions')">Transactions</button>
+        </nav>
+
+        <!-- Customers Tab -->
+        <div id="customers-tab" class="tab-content active">
+            <div class="section">
+                <h2>Create Customer</h2>
+                <form id="customer-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="phoneNumber" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" id="address" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Customer</button>
+                </form>
+            </div>
+
+            <div class="section">
+                <h2>All Customers</h2>
+                <button onclick="loadCustomers()" class="btn btn-secondary">Refresh</button>
+                <div id="customers-list" class="data-list"></div>
+            </div>
+        </div>
+
+        <!-- Accounts Tab -->
+        <div id="accounts-tab" class="tab-content">
+            <div class="section">
+                <h2>Create Account</h2>
+                <form id="account-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Customer ID</label>
+                            <input type="number" id="customerId" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Account Type</label>
+                            <select id="accountType" required>
+                                <option value="SAVINGS">Savings</option>
+                                <option value="CHECKING">Checking</option>
+                                <option value="FIXED_DEPOSIT">Fixed Deposit</option>
+                                <option value="BUSINESS">Business</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Initial Balance</label>
+                        <input type="number" id="initialBalance" step="0.01" min="0" value="0" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+            </div>
+
+            <div class="section">
+                <h2>All Accounts</h2>
+                <button onclick="loadAccounts()" class="btn btn-secondary">Refresh</button>
+                <div id="accounts-list" class="data-list"></div>
+            </div>
+        </div>
+
+        <!-- Transactions Tab -->
+        <div id="transactions-tab" class="tab-content">
+            <div class="section">
+                <h2>Make Transaction</h2>
+                <div class="transaction-buttons">
+                    <button onclick="showTransactionForm('deposit')" class="btn btn-success">Deposit</button>
+                    <button onclick="showTransactionForm('withdraw')" class="btn btn-warning">Withdraw</button>
+                    <button onclick="showTransactionForm('transfer')" class="btn btn-info">Transfer</button>
+                </div>
+
+                <!-- Deposit Form -->
+                <form id="deposit-form" class="form transaction-form" style="display:none;">
+                    <h3>Deposit</h3>
+                    <div class="form-group">
+                        <label>Account ID</label>
+                        <input type="number" id="deposit-accountId" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="number" id="deposit-amount" step="0.01" min="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" id="deposit-description">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Make Deposit</button>
+                    <button type="button" onclick="hideTransactionForms()" class="btn btn-secondary">Cancel</button>
+                </form>
+
+                <!-- Withdraw Form -->
+                <form id="withdraw-form" class="form transaction-form" style="display:none;">
+                    <h3>Withdrawal</h3>
+                    <div class="form-group">
+                        <label>Account ID</label>
+                        <input type="number" id="withdraw-accountId" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="number" id="withdraw-amount" step="0.01" min="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" id="withdraw-description">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Make Withdrawal</button>
+                    <button type="button" onclick="hideTransactionForms()" class="btn btn-secondary">Cancel</button>
+                </form>
+
+                <!-- Transfer Form -->
+                <form id="transfer-form" class="form transaction-form" style="display:none;">
+                    <h3>Transfer</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>From Account Number</label>
+                            <input type="text" id="transfer-from" required>
+                        </div>
+                        <div class="form-group">
+                            <label>To Account Number</label>
+                            <input type="text" id="transfer-to" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="number" id="transfer-amount" step="0.01" min="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" id="transfer-description">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Make Transfer</button>
+                    <button type="button" onclick="hideTransactionForms()" class="btn btn-secondary">Cancel</button>
+                </form>
+            </div>
+
+            <div class="section">
+                <h2>Transaction History</h2>
+                <div class="form-group" style="max-width: 300px;">
+                    <label>Account ID</label>
+                    <input type="number" id="transaction-accountId" placeholder="Enter account ID">
+                    <button onclick="loadTransactions()" class="btn btn-secondary" style="margin-top: 10px;">Load Transactions</button>
+                </div>
+                <div id="transactions-list" class="data-list"></div>
+            </div>
+        </div>
+
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
